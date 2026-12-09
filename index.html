@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moore's Law & Evolution of Computing | Salma Fayez</title>
+    <style>
+        /* التصميم والألوان */
+        :root {
+            --bg-dark: #0b0f19;
+            --card-bg: #151c2c;
+            --accent: #00d2ff;
+            --accent-secondary: #3a7bd5;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* واجهة الموقع */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 60px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--accent), #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 25px;
+            font-size: 1.05rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, var(--accent-secondary), var(--accent));
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* الأقسام العامة */
+        section {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--accent);
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+        }
+
+        /* بطاقات الأجيال الأربعة */
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .gen-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid var(--accent);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .gen-card h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .era-badge {
+            display: inline-block;
+            background: rgba(0, 210, 255, 0.15);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .gen-card p {
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .energy-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #e2e8f0;
+            border-left: 3px solid #10b981;
+        }
+
+        .energy-box strong {
+            color: #10b981;
+        }
+
+        /* قسم قانون مور والحاسبة */
+        .moore-box {
+            background: var(--card-bg);
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(0, 210, 255, 0.3);
+        }
+
+        .calc-controls {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        input[type="number"] {
+            padding: 12px;
+            width: 80%;
+            max-width: 250px;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+            background: var(--bg-dark);
+            color: #fff;
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: var(--accent);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .result-display {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #10b981;
+            min-height: 28px;
+        }
+
+        /* التذييل واسمك */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            background: #070a11;
+            margin-top: 40px;
+            border-top: 1px solid #1e293b;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        footer span {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        @media (min-width: 768px) {
+            .timeline-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Moore's Law & Processor Evolution</h1>
+        <p>Tracing the journey of computing from massive vacuum tubes to nanoscale microprocessors, and how energy efficiency transformed our world.</p>
+        <a href="#generations" class="btn">Explore Generations</a>
+    </header>
+
+    <section id="generations">
+        <h2>The 4 Generations of Computing</h2>
+        <div class="timeline-grid">
+            
+            <!-- الجيل الأول -->
+            <div class="gen-card">
+                <span class="era-badge">1940s - 1950s</span>
+                <h3>1. Vacuum Tubes</h3>
+                <p>Early computers like ENIAC relied on fragile glass vacuum tubes to control electrical signals. They were massive, filling entire rooms, and frequently burned out.</p>
+                <div class="energy-box">
+                    <strong>Energy per Operation:</strong> Extremely high. Vacuum tubes required massive amounts of electricity to heat filaments, generating immense heat and wasting huge amounts of energy for every single calculation.
+                </div>
+            </div>
+
+            <!-- الجيل الثاني -->
+            <div class="gen-card">
+                <span class="era-badge">1950s - 1960s</span>
+                <h3>2. Transistors</h3>
+                <p>Invented at Bell Labs, solid-state transistors replaced bulky vacuum tubes. They made computers significantly smaller, faster, and much more reliable.</p>
+                <div class="energy-box">
+                    <strong>Energy per Operation:</strong> Drastically reduced. Unlike vacuum tubes, transistors did not need to heat up to operate, cutting power consumption per computation by orders of magnitude.
+                </div>
+            </div>
+
+            <!-- الجيل الثالث -->
+            <div class="gen-card">
+                <span class="era-badge">1960s - 1970s</span>
+                <h3>3. Integrated Circuits (ICs)</h3>
+                <p>Engineers succeeded in miniaturizing multiple transistors and placing them onto a single silicon chip (semiconductor), sparking the era of Moore's Law.</p>
+                <div class="energy-box">
+                    <strong>Energy per Operation:</strong> Much more efficient. Shortening the physical distance between components meant electrical signals traveled faster with far less resistance and lower energy loss.
+                </div>
+            </div>
+
+            <!-- الجيل الرابع -->
+            <div class="gen-card">
+                <span class="era-badge">1971 - Present</span>
+                <h3>4. Microprocessors</h3>
+                <p>Starting with the Intel 4004, an entire CPU was placed on one chip. Today, microprocessors contain billions of nanoscale transistors powering smartphones and AI.</p>
+                <div class="energy-box">
+                    <strong>Energy per Operation:</strong> Ultra-low energy (Dennard Scaling). As transistors shrank, voltage and current dropped proportionally, allowing billions of calculations per second using minimal battery power.
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="moores-law">
+        <div class="moore-box">
+            <h2>Moore's Law Interactive Simulator</h2>
+            <p style="color: var(--text-muted); margin-bottom: 15px;">
+                Proposed by Gordon Moore in 1965, Moore's Law states that the number of transistors on a microchip doubles roughly every two years, driving exponential performance and energy efficiency.
+            </p>
+            <div class="calc-controls">
+                <label for="yearInput">Enter a year (1971 - 2030) to estimate transistor count:</label>
+                <input type="number" id="yearInput" placeholder="e.g. 2024" min="1971" max="2035">
+                <button onclick="calculateMoore()">Calculate Transistors</button>
+            </div>
+            <div id="result" class="result-display"></div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Designed & Developed by <span>Salma Fayez</span></p>
+        <p style="font-size: 0.8rem; margin-top: 5px;">Computer Architecture & Moore's Law Project</p>
+    </footer>
+
+    <script>
+        function calculateMoore() {
+            const year = document.getElementById('yearInput').value;
+            const resultDiv = document.getElementById('result');
+            
+            if (!year || year < 1971) {
+                resultDiv.style.color = "#f87171";
+                resultDiv.innerText = "Please enter a valid year from 1971 onwards.";
+                return;
+            }
+
+            // معالج Intel 4004 عام 1971 كان يحتوي على 2300 ترانزستور
